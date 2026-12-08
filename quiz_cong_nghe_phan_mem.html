@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz ôn tập – Nhập môn Công nghệ phần mềm</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#e5e9f2;--blue:#465fff;--green:#16834a;--greenbg:#e8f7ee;--red:#c83232;--redbg:#fff0f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.wrap{max-width:920px;margin:28px auto;padding:0 16px}.hero{background:linear-gradient(130deg,#253b80,#526cff);color:#fff;border-radius:22px;padding:26px 28px;box-shadow:0 12px 30px #263b8022}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:700}.hero h1{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:8px 0}.hero p{margin:8px 0 0;opacity:.88}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 5px 18px #18254b08}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.stats{display:flex;gap:18px;color:var(--muted);font-size:14px}.stats b{color:var(--ink)}select,button{font:inherit;border-radius:11px;border:1px solid var(--line);padding:10px 14px;background:#fff;color:var(--ink)}button{cursor:pointer;font-weight:650}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button:disabled{opacity:.45;cursor:not-allowed}.progress{height:8px;background:#edf0f7;border-radius:99px;overflow:hidden;margin:16px 0 6px}.bar{height:100%;width:0;background:#526cff;transition:width .25s}.qtop{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:14px}.tag{background:#eef1ff;color:#465fff;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700}.question{font-size:21px;font-weight:750;line-height:1.4;margin:16px 0 18px}.options{display:grid;gap:10px}.option{width:100%;text-align:left;display:flex;gap:12px;align-items:flex-start;padding:14px;border:1.5px solid var(--line);border-radius:13px;background:#fff;transition:.15s}.letter{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border-radius:9px;background:#f0f2f8;font-weight:800;color:#566078}.option:hover:not(:disabled){border-color:#8c9aff;background:#f8f9ff}.option.correct{border-color:var(--green);background:var(--greenbg);color:#11683b}.option.correct .letter{background:var(--green);color:#fff}.option.wrong{border-color:var(--red);background:var(--redbg);color:#a92323}.option.wrong .letter{background:var(--red);color:#fff}.feedback{display:none;margin-top:15px;padding:13px 15px;border-radius:12px;background:#f3f5fa}.feedback.show{display:block}.feedback.good{background:var(--greenbg);color:#11683b}.feedback.bad{background:var(--redbg);color:#a92323}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.small{font-size:13px;color:var(--muted)}.result{text-align:center;padding:28px 10px}.score{font-size:52px;font-weight:850;color:var(--blue);line-height:1.1}.result h2{margin:8px}.hidden{display:none!important}.review{margin-top:14px}.review details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;text-align:left}.review summary{cursor:pointer;font-weight:650}.pill{display:inline-block;margin:4px 4px 0 0;padding:4px 9px;border-radius:99px;background:#f0f2f8;font-size:12px;color:#536078}
+@media(max-width:600px){.wrap{margin:14px auto}.hero{padding:21px}.panel{padding:16px}.question{font-size:19px}.stats{gap:10px}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="eyebrow">Bộ đề ôn tập • 40 câu trắc nghiệm</div><h1>Nhập môn Công nghệ phần mềm</h1><p>Ôn tập Chương 1–4 và nội dung thiết kế phần mềm. Chọn đáp án để xem đúng/sai và giải thích ngay.</p></header>
+<section class="panel" id="setup">
+ <div class="toolbar"><div><b>Sẵn sàng luyện tập?</b><div class="small">Chọn phạm vi câu hỏi trước khi bắt đầu.</div></div>
+ <select id="chapter"><option value="all">Tất cả chương – 40 câu</option><option value="1">Chương 1 – Tổng quan</option><option value="2">Chương 2 – Sáu hoạt động chính</option><option value="3">Chương 3 – Mô hình CNPM</option><option value="4">Chương 4 – Quản lý dự án</option></select></div>
+ <div class="toolbar" style="margin-top:16px"><label class="small"><input type="checkbox" id="shuffle" checked> Trộn thứ tự câu hỏi</label><button class="primary" id="start">Bắt đầu làm bài →</button></div>
+</section>
+<section class="panel hidden" id="quiz">
+ <div class="toolbar"><div class="stats"><span>Câu <b id="current">1</b>/<b id="total">40</b></span><span>Đúng <b id="score">0</b></span></div><span class="tag" id="chapterTag">Chương 1</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="qtop"><span id="answered">Chưa trả lời</span><span id="percent">0%</span></div>
+ <div class="question" id="question"></div><div class="options" id="options"></div>
+ <div class="feedback" id="feedback"></div>
+ <div class="actions"><button id="quit">Kết thúc</button><button class="primary" id="next" disabled>Câu tiếp theo →</button></div>
+</section>
+<section class="panel hidden" id="result">
+ <div class="result"><div class="eyebrow" style="color:var(--muted)">Kết quả luyện tập</div><div class="score" id="finalScore">0/40</div><h2 id="resultTitle">Hoàn thành!</h2><p id="resultText" class="small"></p><button class="primary" id="again">Làm lại bài này</button> <button id="home">Chọn chương khác</button></div>
+ <div class="review" id="review"></div>
+</section>
+<footer class="small" style="text-align:center;padding:18px">Nội dung và đáp án được xây dựng theo tài liệu ôn tập bạn đã tải lên.</footer>
+</div>
+<script>
+const data = [
+[1,"Phần mềm là tập hợp những thành phần nào?",["Chương trình và phần cứng","Các lệnh, cấu trúc dữ liệu và tư liệu mô tả","Dữ liệu và mạng máy tính","Hệ điều hành và thiết bị"],1,"Phần mềm gồm các lệnh/chương trình, cấu trúc dữ liệu và tư liệu mô tả thao tác, cách sử dụng."],
+[1,"Phần mềm hệ thống có nhiệm vụ gì?",["Thiết kế hình ảnh","Quản lý và điều khiển phần cứng","Soạn thảo văn bản","Quản lý bán hàng"],1,"Phần mềm hệ thống điều khiển phần cứng và tạo môi trường cho phần mềm khác."],
+[1,"Phần mềm được phát triển theo yêu cầu riêng của khách hàng gọi là gì?",["Phần mềm đại trà","Phần mềm hệ thống","Phần mềm theo đơn đặt hàng","Phần mềm miễn phí"],2,"Đây là phần mềm được phát triển theo yêu cầu của từng khách hàng riêng lẻ."],
+[1,"Kiến trúc phần mềm có bao nhiêu thành phần cấu trúc chính theo bài giảng?",["2","3","4","5"],1,"Ba thành phần là giao tiếp, dữ liệu và xử lý."],
+[1,"Thành phần nào chuyên về nhập và xuất dữ liệu?",["Giao tiếp","Dữ liệu","Xử lý","Phần cứng"],0,"Thành phần giao tiếp đảm nhận nhập/xuất dữ liệu, trình bày và tổ chức giao diện."],
+[1,"Hội nghị đánh dấu sự ra đời của công nghệ phần mềm diễn ra năm nào?",["1958","1968","1978","1988"],1,"Hội nghị NATO năm 1968 tại Garmisch, Đức là cột mốc ra đời của công nghệ phần mềm."],
+[1,"Nguyên nhân dẫn đến sự ra đời của công nghệ phần mềm là gì?",["Khủng hoảng phần mềm","Thiếu máy tính cá nhân","Sự ra đời của điện thoại","Sự phát triển của mạng xã hội"],0,"Khủng hoảng phần mềm khiến nhiều dự án trễ tiến độ, vượt ngân sách và có chất lượng kém."],
+[1,"Công nghệ phần mềm nghiên cứu những đối tượng nào?",["Chỉ ngôn ngữ lập trình","Quy trình, phương pháp, công cụ và môi trường phát triển","Chỉ phần cứng","Chỉ cơ sở dữ liệu"],1,"Ba đối tượng nghiên cứu là quy trình, phương pháp và công cụ/môi trường phát triển phần mềm."],
+[1,"Theo SWEBOK, bài giảng đề cập bao nhiêu lĩnh vực tri thức?",["10","12","15","20"],2,"Tài liệu nêu 15 lĩnh vực tri thức, chia thành 3 nhóm."],
+[1,"Mục tiêu của công nghệ phần mềm là gì?",["Chỉ viết code nhanh","Tạo phần mềm chất lượng trong thời gian và chi phí hợp lý","Chỉ tạo giao diện đẹp","Loại bỏ hoàn toàn kiểm thử"],1,"Mục tiêu là phần mềm chất lượng tốt, đúng tiến độ, trong ngân sách và dùng tài nguyên hợp lý."],
+[2,"Giai đoạn đầu tiên trong sáu hoạt động chính là gì?",["Thiết kế","Đặc tả phần mềm","Kiểm thử","Triển khai"],1,"Đặc tả phần mềm là hoạt động đầu tiên trong sáu hoạt động chính."],
+[2,"Bước đầu tiên trong giai đoạn đặc tả là gì?",["Lên kế hoạch","Viết code","Kiểm thử","Bảo trì"],0,"Giai đoạn đặc tả gồm lên kế hoạch, khảo sát/thu thập yêu cầu, rồi phân tích/đặc tả yêu cầu."],
+[2,"Phương pháp nào phù hợp để tìm hiểu sâu nhu cầu người dùng?",["Phỏng vấn","Bảng câu hỏi","Sao lưu","Lập trình"],0,"Phỏng vấn là trao đổi trực tiếp, phù hợp yêu cầu phức tạp cần giải thích sâu."],
+[2,"Yêu cầu chức năng mô tả điều gì?",["Phần mềm phải làm gì","Màu sắc máy tính","Giá bán phần mềm","Cấu hình phần cứng"],0,"Yêu cầu chức năng mô tả dịch vụ, chức năng và hành vi phần mềm phải cung cấp."],
+[2,"Yêu cầu phi chức năng mô tả điều gì?",["Chức năng thêm sách","Thuộc tính chất lượng và điều kiện vận hành","Danh sách nhân viên","Tên lập trình viên"],1,"Ví dụ gồm hiệu năng, bảo mật, độ tin cậy và khả năng sử dụng."],
+[2,"SRS là viết tắt của cụm từ nào?",["Software Running System","Software Requirements Specification","System Requirement Software","Software Review System"],1,"SRS là Software Requirements Specification – tài liệu đặc tả yêu cầu phần mềm."],
+[2,"Biểu đồ nào mô tả tác nhân và chức năng của hệ thống?",["ERD","Sequence","Use Case","DFD"],2,"Use Case xác định tác nhân bên ngoài và chức năng hệ thống cung cấp."],
+[2,"Biểu đồ nào mô tả sự tương tác theo trình tự thời gian?",["Sequence","ERD","Activity","DFD"],0,"Sequence Diagram mô tả tương tác, thông điệp và phản hồi theo trình tự thời gian."],
+[2,"DFD mức 0 có đặc điểm gì?",["Có nhiều hệ thống độc lập","Một tiến trình đại diện toàn hệ thống","Chỉ mô tả giao diện","Chỉ mô tả cơ sở dữ liệu"],1,"DFD mức 0 là sơ đồ ngữ cảnh, dùng một tiến trình đại diện toàn hệ thống."],
+[2,"Giai đoạn nào đưa phần mềm vào môi trường sử dụng?",["Đặc tả","Phân tích","Triển khai","Thiết kế"],2,"Triển khai đưa phần mềm vào môi trường sử dụng."],
+[3,"Mô hình nào thực hiện các giai đoạn tương đối tuần tự?",["Agile","RAD","Thác nước","Scrum"],2,"Mô hình thác nước phát triển qua các giai đoạn tương đối tuần tự."],
+[3,"Mô hình nào bàn giao sản phẩm qua nhiều phần tăng trưởng?",["Thác nước","Tăng trưởng","RAD","Scrum"],1,"Mô hình tăng trưởng chia phần mềm thành nhiều phần và bàn giao nhiều lần."],
+[3,"Mô hình lặp tập trung vào điều gì?",["Cải tiến qua nhiều vòng lặp","Chỉ bàn giao một lần","Không kiểm thử","Không thay đổi thiết kế"],0,"Mô hình lặp xây dựng, đánh giá và cải tiến giải pháp qua nhiều vòng."],
+[3,"RAD là viết tắt của gì?",["Rapid Application Development","Real Application Design","Random Agile Development","Rapid Analysis Data"],0,"RAD là Rapid Application Development – phát triển ứng dụng nhanh."],
+[3,"Giai đoạn thứ hai của RAD là gì?",["Chuyển giao","Xây dựng","Thiết kế với người dùng","Lập trình"],2,"Bốn giai đoạn RAD: lập kế hoạch yêu cầu, thiết kế với người dùng, xây dựng, chuyển giao."],
+[3,"Agile đề cao yếu tố nào?",["Không thay đổi yêu cầu","Linh hoạt và thích ứng","Không cần khách hàng","Chỉ tập trung tài liệu"],1,"Agile nhấn mạnh linh hoạt, thích ứng thay đổi và hợp tác thường xuyên với khách hàng."],
+[3,"Scrum sử dụng cách tiếp cận nào?",["Chỉ tuần tự","Chỉ tăng trưởng","Vừa lặp vừa tăng trưởng","Không có quy trình"],2,"Scrum là framework gọn nhẹ, phát triển theo Sprint với cách tiếp cận vừa lặp vừa tăng trưởng."],
+[3,"Ai chịu trách nhiệm tối đa hóa giá trị sản phẩm trong Scrum?",["Scrum Master","Product Owner","Developers","Khách hàng"],1,"Product Owner chịu trách nhiệm tối đa hóa giá trị sản phẩm."],
+[3,"Daily Scrum thường kéo dài bao lâu theo bài giảng?",["5 phút","15 phút","30 phút","60 phút"],1,"Theo tài liệu, Daily Scrum là cuộc họp hằng ngày 15 phút dành cho Developers."],
+[3,"Sprint Retrospective dùng để làm gì?",["Xem xét và cải tiến cách làm việc","Bán sản phẩm","Tạo tài khoản","Phê duyệt ngân sách"],0,"Sprint Retrospective xem xét hiệu quả và cải tiến cách làm việc của nhóm."],
+[4,"Quản lý dự án phần mềm hướng đến đảm bảo những yếu tố nào?",["Phạm vi, thời gian, chi phí, chất lượng","Màu sắc, giao diện, âm thanh","Chỉ thời gian","Chỉ chi phí"],0,"Bốn mục tiêu chính được nêu là phạm vi, thời gian, chi phí và chất lượng."],
+[4,"Phương pháp nào ước lượng dựa trên kinh nghiệm của người có chuyên môn?",["Tương tự","Chuyên gia","Tham số","Ba điểm"],1,"Ước lượng chuyên gia dựa trên kinh nghiệm và hiểu biết của người có chuyên môn."],
+[4,"Phương pháp nào chia nhỏ công việc rồi cộng chi phí?",["Từ dưới lên","Tương tự","Chuyên gia","Tham số"],0,"Ước lượng từ dưới lên chia nhỏ công việc, ước lượng từng phần rồi cộng lại."],
+[4,"Ước lượng ba điểm sử dụng những kịch bản nào?",["Nhanh, chậm, vừa","Cao, thấp, trung bình","Lạc quan, có khả năng nhất, bi quan","Đầu, giữa, cuối"],2,"Ba kịch bản là lạc quan, có khả năng nhất và bi quan."],
+[4,"WBS là gì?",["Cấu trúc phân cấp phân rã công việc","Phần mềm lập trình","Công cụ kiểm thử","Ngôn ngữ lập trình"],0,"WBS là cấu trúc phân cấp chia phạm vi công việc thành các phần nhỏ để lập kế hoạch, ước lượng và kiểm soát."],
+[4,"Trong RACI, R có nghĩa là gì?",["Review","Responsible","Report","Result"],1,"Responsible là người trực tiếp thực hiện công việc."],
+[4,"Trong RACI, A có nghĩa là gì?",["Accountable","Analysis","Activity","Approve"],0,"Accountable là người chịu trách nhiệm cuối cùng."],
+[4,"Công cụ nào được sử dụng để quản lý phiên bản mã nguồn?",["Paint","Git","PowerPoint","Word"],1,"Git hỗ trợ ghi nhận lịch sử, so sánh phiên bản, phối hợp và phục hồi."],
+[4,"Bước nào diễn ra sau khi tạo nhánh làm việc trong quy trình quản lý thay đổi mã nguồn?",["Phát hành ngay","Lập trình và ghi nhận thay đổi","Xóa kho mã","Kết thúc dự án"],1,"Sau khi tạo nhánh, nhóm lập trình và ghi nhận thay đổi trước khi kiểm thử/rà soát."],
+[4,"I trong RACI có nghĩa là gì?",["Implement","Inspect","Informed","Integrated"],2,"Informed là người được thông báo."]
+];
+const chapterNames={1:"Chương 1 – Tổng quan",2:"Chương 2 – Sáu hoạt động chính",3:"Chương 3 – Mô hình CNPM",4:"Chương 4 – Quản lý dự án"};
+let pool=[],idx=0,score=0,locked=false,answers=[],lastPool=[];
+const $=id=>document.getElementById(id);
+function start(){const c=$("chapter").value;pool=data.filter(q=>c==="all"||q[0]===+c).map(q=>q.slice());for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}lastPool=pool.slice();idx=0;score=0;answers=[];$("setup").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");$("total").textContent=pool.length;render()}
+function render(){locked=false;const q=pool[idx];$("current").textContent=idx+1;$("score").textContent=score;$("chapterTag").textContent=chapterNames[q[0]].split(" – ")[0];$("question").textContent=q[1];$("options").innerHTML="";$("feedback").className="feedback";$("feedback").textContent="";$("answered").textContent="Chưa trả lời";$("next").disabled=true;$("next").textContent=idx===pool.length-1?"Xem kết quả":"Câu tiếp theo →";$("percent").textContent=Math.round(idx/pool.length*100)+"%";$("bar").style.width=(idx/pool.length*100)+"%";
+q[2].forEach((txt,i)=>{const b=document.createElement("button");b.className="option";b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span><span></span>';b.querySelector("span:last-child").textContent=txt;b.onclick=()=>choose(i);$("options").appendChild(b)})}
+function choose(n){if(locked)return;locked=true;const q=pool[idx],buttons=[...$("options").children],correct=q[3];buttons.forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add("correct");if(i===n&&n!==correct)b.classList.add("wrong")});const ok=n===correct;if(ok)score++;answers[idx]={chosen:n,correct,ok};$("score").textContent=score;$("answered").textContent=ok?"Bạn trả lời đúng":"Bạn trả lời chưa đúng";const f=$("feedback");f.className="feedback show "+(ok?"good":"bad");f.innerHTML="<b>"+(ok?"Chính xác!":"Chưa chính xác.")+"</b> "+(ok?"":"Đáp án đúng là "+String.fromCharCode(65+correct)+". ") +q[4];$("next").disabled=false;$("bar").style.width=((idx+1)/pool.length*100)+"%";$("percent").textContent=Math.round((idx+1)/pool.length*100)+"%"}
+function finish(){ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");const total=pool.length,rate=Math.round(score/total*100);$("finalScore").textContent=score+"/"+total;$("resultTitle").textContent=rate>=80?"Rất tốt!":rate>=60?"Khá ổn, cố thêm nhé!":"Cần ôn lại một chút nhé!";$("resultText").textContent="Bạn đúng "+rate+"% số câu. Hãy xem lại những câu sai bên dưới.";const r=$("review");r.innerHTML="<h3>Ôn lại câu hỏi</h3>";pool.forEach((q,i)=>{const a=answers[i];const d=document.createElement("details");const s=document.createElement("summary");s.textContent=(a.ok?"✓ ":"✗ ")+"Câu "+(i+1)+": "+q[1];d.appendChild(s);const p=document.createElement("p");p.textContent="Bạn chọn: "+String.fromCharCode(65+a.chosen)+" – "+q[2][a.chosen]+". Đáp án đúng: "+String.fromCharCode(65+q[3])+" – "+q[2][q[3]]+".";d.appendChild(p);const ex=document.createElement("p");ex.className="small";ex.textContent=q[4];d.appendChild(ex);r.appendChild(d)})}
+$("start").onclick=start;$("next").onclick=()=>{if(idx<pool.length-1){idx++;render()}else finish()};$("quit").onclick=()=>{if(confirm("Kết thúc bài và xem kết quả?"))finish()};$("again").onclick=()=>{pool=lastPool.slice();idx=0;score=0;answers=[];$("result").classList.add("hidden");$("quiz").classList.remove("hidden");$("total").textContent=pool.length;render()};$("home").onclick=()=>{$("result").classList.add("hidden");$("setup").classList.remove("hidden")};
+</script>
+</body></html>
